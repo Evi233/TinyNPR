@@ -1,0 +1,8 @@
+#define TN_EXPRESSIVE_REV 3
+#define TN_MODEL_VERSION "0.1.0"
+#define TN_MODEL_PATCH 1
+#define TN_MODEL_MAGIC "TNPR0501"
+#define TN_FILE_REVISION 0
+#define TN_FILE_VERSION "0.1.0.0\0"
+#define TN_BUILD_SUFFIX ""
+#define TN_PRODUCT_VERSION "0.1.0 Expressive FP32\0"

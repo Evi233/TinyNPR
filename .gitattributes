@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Weight manifests are checksummed: preserve their exact bytes in checkouts.
+tinynpr/weights/*.json -text
+*.pt binary
+*.onnx binary
+*.fp32 binary
+*.png binary
+*.zip binary

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinynpr"
+version = "0.5.1"
+description = "A lightweight neural singing voice resampler with PyTorch and ONNX Runtime backends"
+readme = "README.md"
+license = "LicenseRef-TinyNPR-Source-1.0"
+license-files = ["LICENSE", "tinynpr/weights/LICENSE-MODEL"]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "soundfile>=0.12",
+]
+keywords = ["utau", "resampler", "singing-voice", "onnx", "pytorch"]
+
+[project.optional-dependencies]
+onnx = ["onnxruntime>=1.17"]
+torch = ["torch>=2.6"]
+export = ["torch>=2.6", "onnx>=1.16", "onnxscript>=0.3"]
+dev = ["torch>=2.6", "onnx>=1.16", "onnxscript>=0.3", "onnxruntime>=1.17", "ruff>=0.9"]
+
+[project.scripts]
+tinynpr = "tinynpr.cli:main"
+
+[tool.setuptools]
+packages = ["tinynpr"]
+
+[tool.setuptools.package-data]
+tinynpr = ["weights/*.json", "weights/*.pt", "weights/*.fp32", "weights/LICENSE-MODEL", "weights/onnx/*.onnx"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
